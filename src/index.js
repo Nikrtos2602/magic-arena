@@ -80,7 +80,7 @@ export default {
         const init = await stub.fetch("https://room.internal/init", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ playerId, name: cleanName(body.name) })
+          body: JSON.stringify({ playerId, name: cleanName(body.name), mode: body.mode })
         });
         if (init.status === 201) return json({ code }, 201);
       }
