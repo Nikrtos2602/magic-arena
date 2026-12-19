@@ -1,0 +1,47 @@
+[
+  {
+    "id": "fairy",
+    "name": "Фея Сладенькая Булочка",
+    "file": "fairy.jpg"
+  },
+  {
+    "id": "tickler",
+    "name": "Озорной Шекотунчик",
+    "file": "tickler.jpg"
+  },
+  {
+    "id": "minstrel",
+    "name": "Менестрель Мохномуда",
+    "file": "minstrel.jpg"
+  },
+  {
+    "id": "baron",
+    "name": "Барон фон Поппинс — призрак оперы",
+    "file": "baron.jpg"
+  },
+  {
+    "id": "papkan",
+    "name": "Папкан, сын Плакана",
+    "file": "papkan.jpg"
+  },
+  {
+    "id": "underlord",
+    "name": "Подолобель из преисподней",
+    "file": "underlord.jpg"
+  },
+  {
+    "id": "brita",
+    "name": "Госпожа Брита и её горячая киска",
+    "file": "brita.jpg"
+  },
+  {
+    "id": "oracle",
+    "name": "Око тайного оракула",
+    "file": "oracle.jpg"
+  },
+  {
+    "id": "don",
+    "name": "Дон Расслабон",
+    "file": "don.jpg"
+  }
+]
