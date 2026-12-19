@@ -9,7 +9,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 0%,#42214e 0,#1b1430 42%,#0d0b16 100%);min-height:100vh}
 main{width:min(980px,94vw);margin:0 auto;padding:34px 0 56px}.brand{text-align:center;margin:14px auto 28px}.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-size:.76rem}.brand h1{font-family:Georgia,serif;font-size:clamp(2rem,6vw,4rem);line-height:1.04;margin:10px 0;text-shadow:0 4px 24px #d65c9d66}.brand p{color:var(--muted);margin:0}
 .panel{background:linear-gradient(145deg,#2b2144ee,#171326f5);border:1px solid #80619a66;border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 60px #0007}.hero{height:190px;border-radius:16px;background:linear-gradient(90deg,#120d20aa,#120d2055),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=80') center 48%/cover;display:grid;place-items:center;margin-bottom:24px;border:1px solid #ffffff22}.hero span{font:clamp(1.3rem,4vw,2.4rem) Georgia,serif;color:#ffe3a2;text-shadow:0 3px 14px #000;text-align:center;padding:12px}
-h2{font:1.5rem Georgia,serif;color:#ffe0a0;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.action{background:var(--panel2);border:1px solid #8e6eaa88;border-radius:15px;padding:18px;text-align:left;color:#fff;cursor:pointer;min-height:100px;transition:.18s}.action:hover{transform:translateY(-2px);border-color:var(--gold);background:#392951}.action strong{display:block;font-size:1.05rem;margin-bottom:6px}.action small{color:var(--muted);line-height:1.4}.field{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}input{flex:1;min-width:160px;background:#120f20;border:1px solid #80619a;border-radius:10px;padding:13px;color:white;font:inherit}button.primary,button.secondary{border:0;border-radius:10px;padding:13px 17px;font:inherit;font-weight:700;cursor:pointer}button.primary{background:linear-gradient(110deg,#e9bd69,#d66b9c);color:#211326}button.secondary{background:#3a2c52;color:#fff;border:1px solid #80619a}.hidden{display:none!important}.status{margin-top:16px;padding:13px 15px;border-radius:12px;background:#120f20;border:1px solid #59466f;color:#e8dff2;overflow-wrap:anywhere}.roomtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.code{font:700 1.4rem ui-monospace,monospace;color:var(--gold);letter-spacing:.12em}.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:18px 0}.slot{background:#171326;border:1px solid #59466f;border-radius:13px;padding:14px;min-height:95px}.slot .wizard{font-size:1.7rem}.slot small{display:block;color:var(--muted);margin-top:5px}.foot{color:#a99dbb;font-size:.82rem;text-align:center;margin-top:18px;line-height:1.5}
+h2{font:1.5rem Georgia,serif;color:#ffe0a0;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.action{background:var(--panel2);border:1px solid #8e6eaa88;border-radius:15px;padding:18px;text-align:left;color:#fff;cursor:pointer;min-height:100px;transition:.18s}.action:hover{transform:translateY(-2px);border-color:var(--gold);background:#392951}.action strong{display:block;font-size:1.05rem;margin-bottom:6px}.action small{color:var(--muted);line-height:1.4}.field{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}input{flex:1;min-width:160px;background:#120f20;border:1px solid #80619a;border-radius:10px;padding:13px;color:white;font:inherit}button.primary,button.secondary{border:0;border-radius:10px;padding:13px 17px;font:inherit;font-weight:700;cursor:pointer}button.primary{background:linear-gradient(110deg,#e9bd69,#d66b9c);color:#211326}button.secondary{background:#3a2c52;color:#fff;border:1px solid #80619a}.hidden{display:none!important}.mode-select{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0 20px}.mode-card{background:#171326;border:1px solid #80619a;border-radius:15px;padding:16px;color:#fff;text-align:left;cursor:pointer}.mode-card[aria-pressed="true"]{border:2px solid var(--gold);background:#382746}.mode-card strong{display:block;color:#ffe0a0;margin-bottom:7px}.mode-card small{color:var(--muted);line-height:1.45}.mode-note{color:var(--muted);margin:0 0 18px}.status{margin-top:16px;padding:13px 15px;border-radius:12px;background:#120f20;border:1px solid #59466f;color:#e8dff2;overflow-wrap:anywhere}.roomtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.code{font:700 1.4rem ui-monospace,monospace;color:var(--gold);letter-spacing:.12em}.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:18px 0}.slot{background:#171326;border:1px solid #59466f;border-radius:13px;padding:14px;min-height:95px}.slot .wizard{font-size:1.7rem}.slot small{display:block;color:var(--muted);margin-top:5px}.foot{color:#a99dbb;font-size:.82rem;text-align:center;margin-top:18px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -35,6 +35,12 @@ h2{font:1.5rem Georgia,serif;color:#ffe0a0;margin:0 0 14px}.grid{display:grid;gr
 </section>
 <section class="panel hidden" id="home">
 <div class="hero"><span>Добро пожаловать<br>в Хоромы страсти</span></div>
+<h2>Выбери формат игры</h2>
+<div class="mode-select" role="group" aria-label="Формат игры">
+<button class="mode-card" id="standardMode" type="button" aria-pressed="true"><strong>⚔ Обычная игра</strong><small>Комната для 2–6 магов. Победа определяется по обычным правилам.</small></button>
+<button class="mode-card" id="quickMode" type="button" aria-pressed="false"><strong>☄ Быстрая дуэль</strong><small>Режим на двоих по альтернативным правилам: победа после получения двух медалей недобитого колдуна.</small></button>
+</div>
+<p class="mode-note" id="modeNote">Обычная комната: до 6 игроков.</p>
 <h2>Начать игру</h2>
 <div class="grid">
 <button class="action" id="create"><strong>✦ Создать приватную комнату</strong><small>Открыть настоящее онлайн-лобби и пригласить друзей по коду.</small></button>
@@ -45,7 +51,7 @@ h2{font:1.5rem Georgia,serif;color:#ffe0a0;margin:0 0 14px}.grid{display:grid;gr
 <div class="status hidden" id="notice" role="status"></div>
 </section>
 <section class="panel hidden" id="lobby" style="margin-top:18px">
-<div class="roomtop"><div><div class="eyebrow">Приватное лобби</div><h2 style="margin:5px 0">Комната магов</h2></div><div>Код: <span class="code" id="roomCode"></span></div></div>
+<div class="roomtop"><div><div class="eyebrow">Приватное лобби</div><h2 style="margin:5px 0">Комната магов</h2><small id="roomModeLabel" style="color:var(--muted)">Обычная игра · до 6 игроков</small></div><div>Код: <span class="code" id="roomCode"></span></div></div>
 <p style="color:var(--muted)">Отправь друзьям ссылку или код комнаты. Игроки и готовность обновляются в реальном времени.</p>
 <div class="field"><button class="primary" id="copy">Скопировать приглашение</button><button class="secondary" id="ready">Я готов</button><button class="secondary" id="back">Назад</button></div>
 <div class="slots" id="slots"></div>
@@ -58,6 +64,8 @@ const $=id=>document.getElementById(id);
 let code="", socket=null, myId=localStorage.getItem("magicArenaPlayerId");
 if(!myId){myId=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now());localStorage.setItem("magicArenaPlayerId",myId)}
 let isReady=false, currentPlayers=[];
+let selectedMode="standard";
+function setMode(mode){selectedMode=mode;const quick=mode==="quick";$("standardMode").setAttribute("aria-pressed",String(!quick));$("quickMode").setAttribute("aria-pressed",String(quick));$("modeNote").textContent=quick?"Быстрая дуэль: ровно 2 игрока. Победа — две медали недобитого колдуна.":"Обычная комната: до 6 игроков.";}
 let playerName="Игрок";
 let profile=null;
 function rankFor(wins){return wins>=15?"Магические кубики":wins>=8?"Золотые кубики":wins>=3?"Серебряные кубики":"Бронзовые кубики"}
@@ -103,8 +111,8 @@ function renderSlots(players){
  const me=currentPlayers.find(p=>p.id===myId);isReady=!!(me&&me.ready);
  $("ready").textContent=isReady?"Отменить готовность":"Я готов";
 }
-function openLobby(c){
- code=c;$("roomCode").textContent=code;$("home").classList.add("hidden");$("lobby").classList.remove("hidden");
+function openLobby(c,mode=selectedMode){
+ code=c; $("roomModeLabel").textContent=mode==="quick"?"Быстрая дуэль · 2 игрока":"Обычная игра · до 6 игроков";$("roomCode").textContent=code;$("home").classList.add("hidden");$("lobby").classList.remove("hidden");
  if(socket){socket.close();socket=null}
  const scheme=location.protocol==="https:"?"wss:":"ws:";
  socket=new WebSocket(`${scheme}//${location.host}/api/rooms/${encodeURIComponent(code)}/ws?playerId=${encodeURIComponent(myId)}&name=${encodeURIComponent(playerName)}`);
@@ -116,13 +124,15 @@ function openLobby(c){
 }
 async function createRoom(){
  setBusy(true);
- try{const r=await fetch("/api/rooms",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({playerId:myId,name:playerName})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Не удалось создать комнату");openLobby(data.code)}
+ try{const r=await fetch("/api/rooms",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({playerId:myId,name:playerName,mode:selectedMode})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Не удалось создать комнату");openLobby(data.code,selectedMode)}
  catch(e){showNotice("Ошибка создания комнаты: "+e.message)}
  finally{setBusy(false)}
 }
+$("standardMode").onclick=()=>setMode("standard");
+$("quickMode").onclick=()=>setMode("quick");
 $("create").onclick=createRoom;
 $("join").onclick=()=>{$("joinForm").classList.toggle("hidden");$("notice").classList.add("hidden")};
-$("joinConfirm").onclick=()=>{const c=$("roomInput").value.trim().toUpperCase();if(!/^[A-Z0-9]{4,6}$/.test(c)){showNotice("Введите код комнаты из 4–6 символов.");return}openLobby(c)};
+$("joinConfirm").onclick=()=>{const c=$("roomInput").value.trim().toUpperCase();if(!/^[A-Z0-9]{4,6}$/.test(c)){showNotice("Введите код комнаты из 4–6 символов.");return}openLobby(c,selectedMode)};
 $("match").onclick=()=>showNotice("Случайный подбор соперников появится на следующем этапе.");
 $("copy").onclick=async()=>{const url=location.origin+"/?room="+encodeURIComponent(code);try{await navigator.clipboard.writeText("Присоединяйся к моей комнате в Magic Arena: "+url+" (код "+code+")");$("lobbyStatus").textContent="Приглашение скопировано. Код комнаты: "+code}catch(e){$("lobbyStatus").textContent="Код комнаты: "+code+". Скопируй его и отправь друзьям."}};
 $("ready").onclick=()=>{if(socket&&socket.readyState===WebSocket.OPEN)socket.send(JSON.stringify({type:"ready",ready:!isReady}));else $("lobbyStatus").textContent="Нет соединения с комнатой."};
