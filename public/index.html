@@ -10,6 +10,35 @@
 main{width:min(980px,94vw);margin:0 auto;padding:34px 0 56px}.brand{text-align:center;margin:14px auto 28px}.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-size:.76rem}.brand h1{font-family:Georgia,serif;font-size:clamp(2rem,6vw,4rem);line-height:1.04;margin:10px 0;text-shadow:0 4px 24px #d65c9d66}.brand p{color:var(--muted);margin:0}
 .panel{background:linear-gradient(145deg,#2b2144ee,#171326f5);border:1px solid #80619a66;border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 60px #0007}.hero{height:190px;border-radius:16px;background:linear-gradient(90deg,#120d20aa,#120d2055),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=80') center 48%/cover;display:grid;place-items:center;margin-bottom:24px;border:1px solid #ffffff22}.hero span{font:clamp(1.3rem,4vw,2.4rem) Georgia,serif;color:#ffe3a2;text-shadow:0 3px 14px #000;text-align:center;padding:12px}
 h2{font:1.5rem Georgia,serif;color:#ffe0a0;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.action{background:var(--panel2);border:1px solid #8e6eaa88;border-radius:15px;padding:18px;text-align:left;color:#fff;cursor:pointer;min-height:100px;transition:.18s}.action:hover{transform:translateY(-2px);border-color:var(--gold);background:#392951}.action strong{display:block;font-size:1.05rem;margin-bottom:6px}.action small{color:var(--muted);line-height:1.4}.field{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}input{flex:1;min-width:160px;background:#120f20;border:1px solid #80619a;border-radius:10px;padding:13px;color:white;font:inherit}button.primary,button.secondary{border:0;border-radius:10px;padding:13px 17px;font:inherit;font-weight:700;cursor:pointer}button.primary{background:linear-gradient(110deg,#e9bd69,#d66b9c);color:#211326}button.secondary{background:#3a2c52;color:#fff;border:1px solid #80619a}.hidden{display:none!important}.mode-select{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0 20px}.mode-card{background:#171326;border:1px solid #80619a;border-radius:15px;padding:16px;color:#fff;text-align:left;cursor:pointer}.mode-card[aria-pressed="true"]{border:2px solid var(--gold);background:#382746}.mode-card strong{display:block;color:#ffe0a0;margin-bottom:7px}.mode-card small{color:var(--muted);line-height:1.45}.mode-note{color:var(--muted);margin:0 0 18px}.status{margin-top:16px;padding:13px 15px;border-radius:12px;background:#120f20;border:1px solid #59466f;color:#e8dff2;overflow-wrap:anywhere}.roomtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.code{font:700 1.4rem ui-monospace,monospace;color:var(--gold);letter-spacing:.12em}.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:18px 0}.slot{background:#171326;border:1px solid #59466f;border-radius:13px;padding:14px;min-height:95px}.slot .wizard{font-size:1.7rem}.slot small{display:block;color:var(--muted);margin-top:5px}.character-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:18px 0}.character-card{background:#171326;border:2px solid #59466f;border-radius:14px;padding:8px;color:#fff;text-align:left;cursor:pointer;transition:.16s}.character-card[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px #e9bd6944}.character-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:9px;background:#100d1c}.character-card strong{display:block;font-size:.88rem;line-height:1.25;margin:8px 2px 3px}.character-help{color:var(--muted);margin:0}.slot img{width:64px;height:80px;object-fit:cover;border-radius:8px;display:block;margin-bottom:8px}.slot .wizard{font-size:1.7rem}.foot{color:#a99dbb;font-size:.82rem;text-align:center;margin-top:18px;line-height:1.5}
+
+/* Первый макет игрового стола */
+.table-panel{padding:18px;background:linear-gradient(145deg,#21182e,#100d1c)}
+.table-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.game-layout{display:grid;grid-template-columns:154px minmax(0,1fr);gap:16px;min-height:470px}
+.player-rail{display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 10px;background:#171326;border:1px solid #80619a77;border-radius:18px}
+.mini-character{width:76px;height:94px;object-fit:cover;border-radius:12px;border:2px solid var(--gold);background:#100d1c}
+.mini-character-placeholder{width:76px;height:94px;display:grid;place-items:center;font-size:2rem;border:2px solid var(--gold);border-radius:12px;background:#30213f}
+.health-drop{width:74px;height:88px;display:grid;place-items:center;position:relative;filter:drop-shadow(0 5px 8px #0008)}
+.health-drop svg{position:absolute;inset:0;width:100%;height:100%}
+.health-number{position:relative;z-index:1;font-size:1.55rem;font-weight:800;text-shadow:0 2px 3px #690b19}
+.health-label,.rail-label{font-size:.76rem;color:var(--muted);text-align:center}
+.deck-button{width:100%;min-height:118px;border:1px solid #c69b58;border-radius:12px;background:linear-gradient(135deg,#47294e,#211a35);color:#ffe0a0;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:default}
+.deck-stack{width:48px;height:66px;position:relative}
+.deck-stack:before,.deck-stack:after,.deck-stack span{content:"";position:absolute;width:42px;height:58px;border:2px solid #e9bd69;border-radius:6px;background:repeating-linear-gradient(45deg,#392448 0 5px,#58365a 5px 10px)}
+.deck-stack:before{left:5px;top:0;transform:rotate(8deg)}.deck-stack:after{left:1px;top:3px;transform:rotate(-5deg)}.deck-stack span{left:3px;top:5px;display:grid;place-items:center;color:#ffe0a0;font-size:1.35rem}
+.battle-area{position:relative;min-height:470px;border:1px solid #96704d88;border-radius:20px;overflow:hidden;padding:18px;background:radial-gradient(ellipse at center,#59402d 0,#35263a 46%,#171326 100%)}
+.battle-area:before{content:"";position:absolute;inset:12px;border:1px solid #d5ad6a44;border-radius:50%;pointer-events:none}
+.battle-caption{position:relative;z-index:1;text-align:center;color:#f1d8a4;font:1.15rem Georgia,serif;margin:125px 0 0}
+.battle-subtitle{position:relative;z-index:1;text-align:center;color:#c9b9cf;font-size:.82rem;margin-top:8px}
+.table-players{position:absolute;inset:14px;display:flex;justify-content:space-around;align-items:flex-start;gap:8px;flex-wrap:wrap;z-index:2;pointer-events:none}
+.table-player{width:92px;text-align:center;padding:7px 5px;background:#171326dd;border:1px solid #9a7a9b88;border-radius:12px;box-shadow:0 5px 14px #0006}
+.table-player img{width:48px;height:58px;object-fit:cover;border-radius:7px;display:block;margin:0 auto 5px}
+.table-player .avatar-fallback{height:58px;display:grid;place-items:center;font-size:1.7rem}
+.table-player strong{display:block;font-size:.72rem;overflow-wrap:anywhere}
+.table-player small{display:block;color:#e8c77d;font-size:.68rem;margin-top:3px}
+.table-note{margin:14px 0 0;color:var(--muted);font-size:.82rem;line-height:1.45}
+@media(max-width:620px){.game-layout{grid-template-columns:104px minmax(0,1fr);gap:9px}.player-rail{padding:10px 6px}.mini-character,.mini-character-placeholder{width:62px;height:78px}.battle-area{padding:10px;min-height:420px}.battle-caption{margin-top:145px;font-size:1rem}.table-player{width:76px}.table-player img,.table-player .avatar-fallback{height:48px}.table-players{inset:8px;gap:5px}}
+
 </style>
 </head>
 <body>
@@ -60,10 +89,34 @@ h2{font:1.5rem Georgia,serif;color:#ffe0a0;margin:0 0 14px}.grid{display:grid;gr
 <section class="panel hidden" id="lobby" style="margin-top:18px">
 <div class="roomtop"><div><div class="eyebrow">Приватное лобби</div><h2 style="margin:5px 0">Комната магов</h2><small id="roomModeLabel" style="color:var(--muted)">Обычная игра · до 6 игроков</small></div><div>Код: <span class="code" id="roomCode"></span></div></div>
 <p style="color:var(--muted)">Отправь друзьям ссылку или код комнаты. Игроки и готовность обновляются в реальном времени.</p>
-<div class="field"><button class="primary" id="copy">Скопировать приглашение</button><button class="secondary" id="ready">Я готов</button><button class="secondary" id="back">Назад</button></div>
+<div class="field"><button class="primary" id="copy">Скопировать приглашение</button><button class="secondary" id="ready">Я готов</button><button class="secondary" id="openTable">Посмотреть игровой стол</button><button class="secondary" id="back">Назад</button></div>
 <div class="slots" id="slots"></div>
 <div class="status" id="lobbyStatus">Подключение…</div>
 </section>
+
+<section class="panel table-panel hidden" id="gameTable" style="margin-top:18px">
+ <div class="table-heading"><div><div class="eyebrow">Хоромы страсти</div><h2 style="margin:5px 0">Игровой стол</h2><small id="tableRoomLabel" style="color:var(--muted)"></small></div><button class="secondary" id="tableBack">Вернуться в лобби</button></div>
+ <div class="game-layout">
+  <aside class="player-rail">
+   <div class="rail-label">Твой персонаж</div>
+   <div id="tableMyCharacter"></div>
+   <div class="health-drop" aria-label="Здоровье: 20">
+    <svg viewBox="0 0 74 88" aria-hidden="true"><path d="M37 3 C29 19 5 42 5 57 A32 29 0 0 0 69 57 C69 42 45 19 37 3Z" fill="#c91f39" stroke="#f06b77" stroke-width="2.5"/><path d="M22 51 C22 40 30 30 36 21" fill="none" stroke="#ff9aa1" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg>
+    <span class="health-number">20</span>
+   </div>
+   <div class="health-label">Здоровье · пример</div>
+   <div class="rail-label" style="margin-top:5px">Твоя колода</div>
+   <div class="deck-button" aria-label="Колода карт, макет"><div class="deck-stack"><span>✦</span></div><strong>Колода</strong><small>Макет карт</small></div>
+  </aside>
+  <div class="battle-area">
+   <div class="table-players" id="tablePlayers"></div>
+   <div class="battle-caption">Поле битвы</div>
+   <div class="battle-subtitle">Здесь появятся карты, заклинания и эффекты</div>
+  </div>
+ </div>
+ <p class="table-note">Это первый визуальный макет стола. Число здоровья пока демонстрационное, колода и карты пока не разыгрываются.</p>
+</section>
+
 <p class="foot">Онлайн-лобби: до 6 игроков. Игровые правила и сама партия будут подключены следующим этапом.</p>
 </main>
 <script>
@@ -149,6 +202,28 @@ $("back").onclick=()=>{if(socket){socket.close();socket=null}$("lobby").classLis
 function showCharacterSelect(action){pendingAction=action;$("home").classList.add("hidden");$("characterSelect").classList.remove("hidden");$("characterNotice").classList.add("hidden");$("characterGrid").innerHTML="";selectedCharacter=null;$("characterConfirm").disabled=true;for(const c of characters){const b=document.createElement("button");b.type="button";b.className="character-card";b.setAttribute("aria-pressed","false");const img=document.createElement("img");img.src="/characters/"+c.file;img.alt=c.name;const label=document.createElement("strong");label.textContent=c.name;b.append(img,label);b.onclick=()=>{selectedCharacter=c.id;for(const card of $("characterGrid").children)card.setAttribute("aria-pressed","false");b.setAttribute("aria-pressed","true");$("characterConfirm").disabled=false};$("characterGrid").append(b)}}
 $("characterConfirm").onclick=()=>{if(!selectedCharacter)return;$("characterSelect").classList.add("hidden");if(pendingAction==="create")createRoom();else openLobby(pendingRoomCode,selectedMode)};
 $("characterCancel").onclick=()=>{$("characterSelect").classList.add("hidden");$("home").classList.remove("hidden")};
+
+function renderGameTable(){
+ const mine=characters.find(c=>c.id===selectedCharacter);
+ const mineBox=$("tableMyCharacter");mineBox.innerHTML="";
+ if(mine){const img=document.createElement("img");img.className="mini-character";img.src="/characters/"+mine.file;img.alt=mine.name;mineBox.append(img)}
+ else{const fallback=document.createElement("div");fallback.className="mini-character-placeholder";fallback.textContent="🧙";mineBox.append(fallback)}
+ const playersBox=$("tablePlayers");playersBox.innerHTML="";
+ for(const p of currentPlayers){
+  const card=document.createElement("div");card.className="table-player";
+  const character=characters.find(c=>c.id===p.characterId);
+  if(character){const img=document.createElement("img");img.src="/characters/"+character.file;img.alt=character.name;card.append(img)}
+  else{const avatar=document.createElement("div");avatar.className="avatar-fallback";avatar.textContent="🧙";card.append(avatar)}
+  const name=document.createElement("strong");name.textContent=p.name+(p.id===myId?" · ты":"");card.append(name);
+  if(character){const label=document.createElement("small");label.textContent=character.name;card.append(label)}
+  playersBox.append(card);
+ }
+ $("tableRoomLabel").textContent="Комната "+code+" · "+(selectedMode==="quick"?"быстрая дуэль":"обычная игра");
+ $("lobby").classList.add("hidden");$("gameTable").classList.remove("hidden");
+}
+$("openTable").onclick=renderGameTable;
+$("tableBack").onclick=()=>{$("gameTable").classList.add("hidden");$("lobby").classList.remove("hidden")};
+
 const q=new URLSearchParams(location.search).get("room");if(q){$("roomInput").value=q.toUpperCase();$("joinForm").classList.remove("hidden")}
 </script>
 </body></html>
