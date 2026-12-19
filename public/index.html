@@ -134,7 +134,7 @@ function openLobby(c,mode=selectedMode){
 async function createRoom(){
  setBusy(true);
  try{const r=await fetch("/api/rooms",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({playerId:myId,name:playerName,mode:selectedMode,characterId:selectedCharacter})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Не удалось создать комнату");openLobby(data.code,selectedMode)}
- catch(e){showNotice("Ошибка создания комнаты: "+e.message)}
+ catch(e){$("characterSelect").classList.remove("hidden");$("characterNotice").textContent="Ошибка создания комнаты: "+e.message;$("characterNotice").classList.remove("hidden") }
  finally{setBusy(false)}
 }
 $("standardMode").onclick=()=>setMode("standard");
