@@ -118,7 +118,7 @@ function openLobby(c,mode=selectedMode){
  socket=new WebSocket(`${scheme}//${location.host}/api/rooms/${encodeURIComponent(code)}/ws?playerId=${encodeURIComponent(myId)}&name=${encodeURIComponent(playerName)}`);
  $("lobbyStatus").textContent="Подключаемся к комнате…";
  socket.onopen=()=>{$("lobbyStatus").textContent="Соединение установлено. Синхронизируем игроков…"};
- socket.onmessage=e=>{let msg;try{msg=JSON.parse(e.data)}catch{return}if(msg.type==="state")renderSlots(msg.players);else if(msg.type==="error"){$("lobbyStatus").textContent=msg.message;socket.close()}};
+ socket.onmessage=e=>{let msg;try{msg=JSON.parse(e.data)}catch{return}if(msg.type==="state"){renderSlots(msg.players);$("roomModeLabel").textContent=msg.mode==="quick"?"Быстрая дуэль · 2 игрока":"Обычная игра · до 6 игроков"}else if(msg.type==="error"){$("lobbyStatus").textContent=msg.message;socket.close()}};
  socket.onerror=()=>{$("lobbyStatus").textContent="Не удалось подключиться. Проверь интернет и попробуй ещё раз."};
  socket.onclose=()=>{if($("lobby").classList.contains("hidden"))return;if($("lobbyStatus").textContent.startsWith("В комнате:"))$("lobbyStatus").textContent+=" · соединение закрыто"};
 }
