@@ -9,18 +9,70 @@ function makeCode() {
 function cleanName(value) {
   return String(value || "Игрок").trim().slice(0, 20) || "Игрок";
 }
+function cleanNickname(value) {
+  const name = String(value || "").trim();
+  if (name.length < 2 || name.length > 20 || !/^[\p{L}\p{N}_ -]+$/u.test(name)) return null;
+  return name;
+}
 function json(data, status = 200) {
   return Response.json(data, { status, headers: { "cache-control": "no-store" } });
+}
+function validPlayerId(value) {
+  return typeof value === "string" && /^[a-zA-Z0-9-]{8,80}$/.test(value);
+}
+function isAdultDate(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const dob = new Date(value + "T00:00:00.000Z");
+  if (Number.isNaN(dob.getTime()) || dob.toISOString().slice(0, 10) !== value) return false;
+  const now = new Date();
+  let age = now.getUTCFullYear() - dob.getUTCFullYear();
+  const beforeBirthday = now.getUTCMonth() < dob.getUTCMonth() ||
+    (now.getUTCMonth() === dob.getUTCMonth() && now.getUTCDate() < dob.getUTCDate());
+  if (beforeBirthday) age--;
+  return dob.getTime() <= now.getTime() && age >= 18;
+}
+function defaultProfile(nickname) {
+  return {
+    nickname,
+    adultVerified: true,
+    tournamentWins: 0,
+    gamesWon: 0,
+    gamesLost: 0,
+    favoriteCharacter: null,
+    createdAt: Date.now()
+  };
 }
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (url.pathname === "/api/profile" && request.method === "GET") {
+      const playerId = url.searchParams.get("playerId") || "";
+      if (!validPlayerId(playerId)) return json({ error: "Некорректный ID игрока" }, 400);
+      const stub = env.PROFILES.get(env.PROFILES.idFromName(playerId));
+      return stub.fetch("https://profile.internal/profile");
+    }
+
+    if (url.pathname === "/api/profile" && request.method === "POST") {
+      let body;
+      try { body = await request.json(); } catch { return json({ error: "Некорректный запрос" }, 400); }
+      if (!validPlayerId(body.playerId)) return json({ error: "Некорректный ID игрока" }, 400);
+      const nickname = cleanNickname(body.nickname);
+      if (!nickname) return json({ error: "Ник должен содержать 2–20 символов: буквы, цифры, пробел, дефис или подчёркивание." }, 400);
+      const stub = env.PROFILES.get(env.PROFILES.idFromName(body.playerId));
+      return stub.fetch("https://profile.internal/profile", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ nickname, birthDate: body.birthDate })
+      });
+    }
+
     if (url.pathname === "/api/rooms" && request.method === "POST") {
       let body;
       try { body = await request.json(); } catch { return json({ error: "Некорректный запрос" }, 400); }
       const playerId = String(body.playerId || "").slice(0, 80);
-      if (!playerId) return json({ error: "Не найден ID игрока" }, 400);
+      if (!validPlayerId(playerId)) return json({ error: "Не найден ID игрока" }, 400);
       for (let attempt = 0; attempt < 5; attempt++) {
         const code = makeCode();
         const id = env.ROOMS.idFromName(code);
@@ -45,6 +97,30 @@ export default {
     return env.ASSETS.fetch(request);
   }
 };
+
+export class Profile extends DurableObject {
+  async fetch(request) {
+    if (request.method === "GET") {
+      const profile = await this.ctx.storage.get("profile");
+      return profile ? json({ exists: true, profile }) : json({ exists: false });
+    }
+    if (request.method !== "POST") return json({ error: "Метод не поддерживается" }, 405);
+    let body;
+    try { body = await request.json(); } catch { return json({ error: "Некорректный запрос" }, 400); }
+    const existing = await this.ctx.storage.get("profile");
+    if (existing) {
+      existing.nickname = body.nickname;
+      await this.ctx.storage.put("profile", existing);
+      return json({ exists: true, profile: existing });
+    }
+    if (!isAdultDate(body.birthDate)) {
+      return json({ error: "Для регистрации необходимо подтвердить, что тебе исполнилось 18 лет." }, 403);
+    }
+    const profile = defaultProfile(body.nickname);
+    await this.ctx.storage.put("profile", profile);
+    return json({ exists: true, profile }, 201);
+  }
+}
 
 export class Room extends DurableObject {
   constructor(ctx, env) {
@@ -109,19 +185,14 @@ export class Room extends DurableObject {
     }
   }
 
-  async webSocketClose(ws) {
-    await this.removeSocketPlayer(ws);
-  }
-  async webSocketError(ws) {
-    await this.removeSocketPlayer(ws);
-  }
+  async webSocketClose(ws) { await this.removeSocketPlayer(ws); }
+  async webSocketError(ws) { await this.removeSocketPlayer(ws); }
   async removeSocketPlayer(ws) {
     const attachment = ws.deserializeAttachment() || {};
     const id = attachment.playerId;
     if (!id) return;
     const room = await this.ctx.storage.get("room");
     if (!room) return;
-    // Keep a player if another live socket for the same ID is still connected.
     const stillConnected = this.ctx.getWebSockets().some(s => {
       if (s === ws) return false;
       return (s.deserializeAttachment() || {}).playerId === id;
