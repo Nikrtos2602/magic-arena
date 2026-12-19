@@ -1,0 +1,142 @@
+import { DurableObject } from "cloudflare:workers";
+
+const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function makeCode() {
+  const bytes = new Uint8Array(6);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, b => CODE_CHARS[b % CODE_CHARS.length]).join("");
+}
+function cleanName(value) {
+  return String(value || "Игрок").trim().slice(0, 20) || "Игрок";
+}
+function json(data, status = 200) {
+  return Response.json(data, { status, headers: { "cache-control": "no-store" } });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/rooms" && request.method === "POST") {
+      let body;
+      try { body = await request.json(); } catch { return json({ error: "Некорректный запрос" }, 400); }
+      const playerId = String(body.playerId || "").slice(0, 80);
+      if (!playerId) return json({ error: "Не найден ID игрока" }, 400);
+      for (let attempt = 0; attempt < 5; attempt++) {
+        const code = makeCode();
+        const id = env.ROOMS.idFromName(code);
+        const stub = env.ROOMS.get(id);
+        const init = await stub.fetch("https://room.internal/init", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ playerId, name: cleanName(body.name) })
+        });
+        if (init.status === 201) return json({ code }, 201);
+      }
+      return json({ error: "Не удалось подобрать свободный код. Попробуй ещё раз." }, 503);
+    }
+    const match = url.pathname.match(/^\/api\/rooms\/([A-Z0-9]{4,6})\/ws$/i);
+    if (match) {
+      if (request.headers.get("Upgrade")?.toLowerCase() !== "websocket") {
+        return json({ error: "Для этого адреса требуется WebSocket" }, 426);
+      }
+      const code = match[1].toUpperCase();
+      return env.ROOMS.get(env.ROOMS.idFromName(code)).fetch(request);
+    }
+    return env.ASSETS.fetch(request);
+  }
+};
+
+export class Room extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.ctx = ctx;
+    this.env = env;
+  }
+
+  async fetch(request) {
+    const url = new URL(request.url);
+    if (url.pathname === "/init" && request.method === "POST") {
+      const existing = await this.ctx.storage.get("room");
+      if (existing) return json({ error: "Комната уже существует" }, 409);
+      const body = await request.json();
+      const room = {
+        createdAt: Date.now(),
+        players: [{ id: String(body.playerId).slice(0, 80), name: cleanName(body.name), ready: false }]
+      };
+      await this.ctx.storage.put("room", room);
+      return json({ ok: true }, 201);
+    }
+
+    const playerId = url.searchParams.get("playerId") || "";
+    const name = cleanName(url.searchParams.get("name"));
+    if (!playerId) return json({ error: "Не указан ID игрока" }, 400);
+    const room = await this.ctx.storage.get("room");
+    if (!room) return json({ error: "Комната не найдена. Проверь код приглашения." }, 404);
+
+    const existingIndex = room.players.findIndex(p => p.id === playerId);
+    if (existingIndex < 0 && room.players.length >= 6) {
+      return json({ error: "Комната заполнена (максимум 6 игроков)." }, 409);
+    }
+
+    const pair = new WebSocketPair();
+    const client = pair[0];
+    const server = pair[1];
+    this.ctx.acceptWebSocket(server);
+    server.serializeAttachment({ playerId });
+    if (existingIndex >= 0) {
+      room.players[existingIndex].name = name;
+    } else {
+      room.players.push({ id: playerId, name, ready: false });
+    }
+    await this.ctx.storage.put("room", room);
+    this.broadcast(room);
+    return new Response(null, { status: 101, webSocket: client });
+  }
+
+  async webSocketMessage(ws, message) {
+    let data;
+    try { data = JSON.parse(message); } catch { return; }
+    const attachment = ws.deserializeAttachment() || {};
+    const room = await this.ctx.storage.get("room");
+    if (!room) return;
+    if (data.type === "ready") {
+      const player = room.players.find(p => p.id === attachment.playerId);
+      if (player) {
+        player.ready = !!data.ready;
+        await this.ctx.storage.put("room", room);
+        this.broadcast(room);
+      }
+    }
+  }
+
+  async webSocketClose(ws) {
+    await this.removeSocketPlayer(ws);
+  }
+  async webSocketError(ws) {
+    await this.removeSocketPlayer(ws);
+  }
+  async removeSocketPlayer(ws) {
+    const attachment = ws.deserializeAttachment() || {};
+    const id = attachment.playerId;
+    if (!id) return;
+    const room = await this.ctx.storage.get("room");
+    if (!room) return;
+    // Keep a player if another live socket for the same ID is still connected.
+    const stillConnected = this.ctx.getWebSockets().some(s => {
+      if (s === ws) return false;
+      return (s.deserializeAttachment() || {}).playerId === id;
+    });
+    if (!stillConnected) {
+      room.players = room.players.filter(p => p.id !== id);
+      await this.ctx.storage.put("room", room);
+      this.broadcast(room);
+    }
+  }
+
+  broadcast(room) {
+    const message = JSON.stringify({ type: "state", players: room.players });
+    for (const ws of this.ctx.getWebSockets()) {
+      try { ws.send(message); } catch {}
+    }
+  }
+}
