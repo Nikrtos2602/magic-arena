@@ -80,7 +80,7 @@ export default {
         const init = await stub.fetch("https://room.internal/init", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ playerId, name: cleanName(body.name) })
+          body: JSON.stringify({ playerId, name: cleanName(body.name), mode: body.mode })
         });
         if (init.status === 201) return json({ code }, 201);
       }
@@ -135,8 +135,11 @@ export class Room extends DurableObject {
       const existing = await this.ctx.storage.get("room");
       if (existing) return json({ error: "Комната уже существует" }, 409);
       const body = await request.json();
+      const mode = body.mode === "quick" ? "quick" : "standard";
       const room = {
         createdAt: Date.now(),
+        mode,
+        maxPlayers: mode === "quick" ? 2 : 6,
         players: [{ id: String(body.playerId).slice(0, 80), name: cleanName(body.name), ready: false }]
       };
       await this.ctx.storage.put("room", room);
@@ -150,8 +153,8 @@ export class Room extends DurableObject {
     if (!room) return json({ error: "Комната не найдена. Проверь код приглашения." }, 404);
 
     const existingIndex = room.players.findIndex(p => p.id === playerId);
-    if (existingIndex < 0 && room.players.length >= 6) {
-      return json({ error: "Комната заполнена (максимум 6 игроков)." }, 409);
+    if (existingIndex < 0 && room.players.length >= (room.maxPlayers || 6)) {
+      return json({ error: `Комната заполнена (максимум ${room.maxPlayers || 6} игрока/игроков).` }, 409);
     }
 
     const pair = new WebSocketPair();
@@ -205,7 +208,7 @@ export class Room extends DurableObject {
   }
 
   broadcast(room) {
-    const message = JSON.stringify({ type: "state", players: room.players });
+    const message = JSON.stringify({ type: "state", players: room.players, mode: room.mode || "standard", maxPlayers: room.maxPlayers || 6 });
     for (const ws of this.ctx.getWebSockets()) {
       try { ws.send(message); } catch {}
     }
