@@ -15,7 +15,25 @@ h2{font:1.5rem Georgia,serif;color:#ffe0a0;margin:0 0 14px}.grid{display:grid;gr
 <body>
 <main>
 <header class="brand"><div class="eyebrow">Цифровая магическая арена</div><h1>Эпичные схватки<br>боевых магов</h1><p>Переполох в хоромах страсти · онлайн-лобби</p></header>
-<section class="panel" id="home">
+<section class="panel" id="profileSetup">
+<h2>Профиль мага</h2>
+<p style="color:var(--muted)">Придумай игровой ник. Для доступа к игре нужно подтвердить возраст 18+.</p>
+<div class="field"><input id="nickname" maxlength="20" minlength="2" placeholder="Твой игровой ник" autocomplete="nickname" aria-label="Игровой ник"></div>
+<div class="field" id="birthField"><label for="birthDate" style="align-self:center;color:var(--muted)">Дата рождения (не сохраняется)</label><input id="birthDate" type="date" aria-label="Дата рождения"></div>
+<div class="field"><button class="primary" id="saveProfile">Сохранить профиль</button></div>
+<div class="status hidden" id="profileNotice" role="status"></div>
+</section>
+<section class="panel hidden" id="profileCard" style="margin-top:18px">
+<div class="roomtop"><h2>Твой профиль</h2><span class="code" id="rank">Бронзовые кубики</span></div>
+<p style="font-size:1.2rem" id="profileNickname"></p>
+<div class="grid">
+<div class="slot"><strong id="tournamentWins">0</strong><small>Побед в турнирах</small></div>
+<div class="slot"><strong id="gamesWon">0</strong><small>Побед в играх</small></div>
+<div class="slot"><strong id="gamesLost">0</strong><small>Поражений</small></div>
+</div>
+<button class="secondary" id="continueGame">Перейти к комнатам</button>
+</section>
+<section class="panel hidden" id="home">
 <div class="hero"><span>Добро пожаловать<br>в Хоромы страсти</span></div>
 <h2>Начать игру</h2>
 <div class="grid">
@@ -40,7 +58,36 @@ const $=id=>document.getElementById(id);
 let code="", socket=null, myId=localStorage.getItem("magicArenaPlayerId");
 if(!myId){myId=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now());localStorage.setItem("magicArenaPlayerId",myId)}
 let isReady=false, currentPlayers=[];
-const playerName="Игрок";
+let playerName="Игрок";
+let profile=null;
+function rankFor(wins){return wins>=15?"Магические кубики":wins>=8?"Золотые кубики":wins>=3?"Серебряные кубики":"Бронзовые кубики"}
+function showProfile(p){
+ profile=p;playerName=p.nickname;
+ $("profileSetup").classList.add("hidden");$("profileCard").classList.remove("hidden");
+ $("profileNickname").textContent=p.nickname;
+ $("tournamentWins").textContent=p.tournamentWins||0;
+ $("gamesWon").textContent=p.gamesWon||0;$("gamesLost").textContent=p.gamesLost||0;
+ $("rank").textContent=rankFor(p.tournamentWins||0);
+ $("home").classList.remove("hidden");
+}
+async function loadProfile(){
+ try{
+  const r=await fetch("/api/profile?playerId="+encodeURIComponent(myId));const d=await r.json();
+  if(d.exists)showProfile(d.profile);
+ }catch(e){$("profileNotice").textContent="Не удалось загрузить профиль. Обнови страницу и попробуй снова.";$("profileNotice").classList.remove("hidden")}
+}
+$("saveProfile").onclick=async()=>{
+ const nickname=$("nickname").value.trim(), birthDate=$("birthDate").value;
+ $("saveProfile").disabled=true;
+ try{
+  const r=await fetch("/api/profile",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({playerId:myId,nickname,birthDate})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"Не удалось сохранить профиль");
+  showProfile(d.profile);
+ }catch(e){$("profileNotice").textContent=e.message;$("profileNotice").classList.remove("hidden")}
+ finally{$("saveProfile").disabled=false}
+};
+$("continueGame").onclick=()=>{$("profileCard").classList.add("hidden");$("home").classList.remove("hidden")};
+loadProfile();
 function showNotice(s){$("notice").textContent=s;$("notice").classList.remove("hidden")}
 function setBusy(b){$("create").disabled=b;$("joinConfirm").disabled=b}
 function renderSlots(players){
