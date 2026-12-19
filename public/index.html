@@ -89,6 +89,32 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
  .table-card-back{width:clamp(40px,12vw,62px)}
 }
 
+
+/* Демонстрационные карты и рука игрока */
+.hand-panel{margin-top:16px;padding:16px;background:linear-gradient(145deg,#24172f,#120d1c);border:1px solid #bd945c88;border-radius:16px;box-shadow:inset 0 0 18px #0007}
+.hand-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.hand-heading h3{margin:0;color:#ffe0a0;font:1.2rem Georgia,serif}
+.hand-help{margin:5px 0 0;color:#cbbbd0;font-size:.78rem}
+.hand-cards{display:flex;align-items:flex-end;justify-content:center;gap:12px;overflow-x:auto;padding:8px 4px 14px}
+.demo-card{flex:0 0 132px;min-height:196px;border:2px solid #d5ad6a;border-radius:11px;padding:9px;color:#fff4dc;text-align:left;cursor:pointer;background:linear-gradient(155deg,#56364e,#21172e 72%);box-shadow:0 8px 18px #0008,inset 0 0 0 4px #17101f,inset 0 0 0 5px #d5ad6a66;transition:transform .16s,box-shadow .16s;display:flex;flex-direction:column}
+.demo-card:hover{transform:translateY(-8px);box-shadow:0 14px 24px #000b,0 0 18px #e9bd6955}
+.demo-card .card-kind{font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;color:#f1ce87}
+.demo-card .card-symbol{display:grid;place-items:center;flex:1;min-height:75px;font-size:2.5rem;color:#ffe5a7;text-shadow:0 0 18px #e9bd69}
+.demo-card strong{font:1rem Georgia,serif;line-height:1.12}
+.demo-card small{margin-top:7px;color:#d9c8d8;font-size:.68rem;line-height:1.3}
+.demo-card:nth-child(2){background:linear-gradient(155deg,#34485a,#1b1b32 72%)}
+.demo-card:nth-child(3){background:linear-gradient(155deg,#65402f,#24172b 72%)}
+.demo-card:nth-child(4){background:linear-gradient(155deg,#3b5547,#1b1b2c 72%)}
+.demo-card:disabled{opacity:.42;cursor:default;transform:none}
+.hand-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.played-card-display{position:absolute;z-index:5;left:50%;top:54%;transform:translate(-50%,-50%);width:clamp(112px,22%,158px);min-height:174px;padding:10px;border:2px solid #f0d18a;border-radius:12px;background:linear-gradient(155deg,#69465b,#21172f);box-shadow:0 0 0 5px #2b1a34aa,0 0 35px #f0c66a77,inset 0 0 0 4px #21172f,inset 0 0 0 5px #f0d18a66;text-align:center;display:flex;flex-direction:column;justify-content:space-between;color:#fff0d0}
+.played-card-display .card-kind{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#f1ce87}
+.played-card-display .card-symbol{font-size:2.6rem;text-shadow:0 0 18px #e9bd69}
+.played-card-display strong{font:1rem Georgia,serif}
+.played-card-display small{font-size:.67rem;color:#e3cda9}
+.played-card-empty{position:absolute;z-index:4;left:50%;top:55%;transform:translate(-50%,-50%);color:#e9d4a3aa;font-size:.75rem;text-align:center;width:180px;pointer-events:none}
+@media(max-width:620px){.hand-cards{justify-content:flex-start}.demo-card{flex-basis:116px;min-height:180px}.played-card-display{top:57%;min-height:148px}.played-card-empty{top:58%}}
+
 </style>
 </head>
 <body>
@@ -164,9 +190,16 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
    <div class="battle-subtitle">Здесь появятся карты, заклинания и эффекты</div>
    <div class="arena-sigil" aria-hidden="true"><span>✧</span></div>
    <div class="card-display-row" aria-hidden="true"><div class="table-card-back">✦</div><div class="table-card-back">✧</div><div class="table-card-back">✦</div><div class="table-card-back">✧</div></div>
+   <div id="playedCardSlot" class="played-card-empty">Выбери карту в руке,<br>чтобы выложить её сюда</div>
    <div class="arena-footer-mark">Magic Arena · Хоромы страсти</div>
   </div>
  </div>
+ <section class="hand-panel" aria-label="Демонстрационная рука карт">
+  <div class="hand-heading"><div><h3>Твоя рука</h3><p class="hand-help">Нажми на карту, чтобы разыграть её на арене.</p></div><span class="rail-label" id="handCount">4 карты</span></div>
+  <div class="hand-cards" id="demoHand"></div>
+  <div class="hand-actions"><button class="secondary" id="drawDemoCard" type="button">＋ Взять карту (макет)</button></div>
+ </section>
+ <p class="table-note">Карты пока демонстрационные: розыгрыш меняет только картинку на твоём экране. Колода, эффекты, очерёдность хода и синхронизация карт между игроками ещё не подключены.</p>
  <p class="table-note">Это первый визуальный макет стола. Число здоровья пока демонстрационное, колода и карты пока не разыгрываются.</p>
 </section>
 
@@ -272,10 +305,54 @@ function renderGameTable(){
   playersBox.append(card);
  }
  $("tableRoomLabel").textContent="Комната "+code+" · "+(selectedMode==="quick"?"быстрая дуэль":"обычная игра");
+ renderDemoCards();renderPlayedCard();
  $("lobby").classList.add("hidden");$("gameTable").classList.remove("hidden");
 }
 $("openTable").onclick=renderGameTable;
 $("tableBack").onclick=()=>{$("gameTable").classList.add("hidden");$("lobby").classList.remove("hidden")};
+
+
+const demoCardPool=[
+ {id:"spark",kind:"Заклинание",name:"Искра хаоса",symbol:"✧",hint:"Демонстрационная карта"},
+ {id:"trick",kind:"Хитрость",name:"Коварный фокус",symbol:"☄",hint:"Демонстрационная карта"},
+ {id:"beast",kind:"Существо",name:"Питомец из бездны",symbol:"♜",hint:"Демонстрационная карта"},
+ {id:"charm",kind:"Чары",name:"Лунное очарование",symbol:"❋",hint:"Демонстрационная карта"},
+ {id:"flame",kind:"Заклинание",name:"Пламенный вихрь",symbol:"♨",hint:"Демонстрационная карта"},
+ {id:"rune",kind:"Артефакт",name:"Старая руна",symbol:"◇",hint:"Демонстрационная карта"}
+];
+let demoHand=demoCardPool.slice(0,4), demoDrawIndex=4, demoPlayedCard=null;
+function renderDemoCards(){
+ const hand=$("demoHand");if(!hand)return;hand.innerHTML="";
+ for(const card of demoHand){
+  const button=document.createElement("button");button.type="button";button.className="demo-card";
+  const kind=document.createElement("span");kind.className="card-kind";kind.textContent=card.kind;
+  const symbol=document.createElement("span");symbol.className="card-symbol";symbol.textContent=card.symbol;
+  const name=document.createElement("strong");name.textContent=card.name;
+  const hint=document.createElement("small");hint.textContent=card.hint;
+  button.append(kind,symbol,name,hint);
+  button.onclick=()=>{demoPlayedCard=card;demoHand=demoHand.filter(item=>item.id!==card.id);renderDemoCards();renderPlayedCard()};
+  hand.append(button);
+ }
+ $("handCount").textContent=demoHand.length+" карт";
+ $("drawDemoCard").disabled=demoHand.length>=7;
+}
+function renderPlayedCard(){
+ const slot=$("playedCardSlot");if(!slot)return;
+ slot.innerHTML="";
+ if(!demoPlayedCard){slot.className="played-card-empty";slot.textContent="Выбери карту в руке, чтобы выложить её сюда";return}
+ slot.className="played-card-display";
+ const kind=document.createElement("span");kind.className="card-kind";kind.textContent=demoPlayedCard.kind;
+ const symbol=document.createElement("span");symbol.className="card-symbol";symbol.textContent=demoPlayedCard.symbol;
+ const name=document.createElement("strong");name.textContent=demoPlayedCard.name;
+ const note=document.createElement("small");note.textContent="Выложена на стол";
+ slot.append(kind,symbol,name,note);
+}
+$("drawDemoCard").onclick=()=>{
+ if(demoHand.length>=7)return;
+ const card=demoCardPool[demoDrawIndex%demoCardPool.length];demoDrawIndex++;
+ demoHand.push({...card,id:card.id+"-"+demoDrawIndex});
+ renderDemoCards();
+};
 
 const q=new URLSearchParams(location.search).get("room");if(q){$("roomInput").value=q.toUpperCase();$("joinForm").classList.remove("hidden")}
 </script>
