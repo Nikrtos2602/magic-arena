@@ -39,6 +39,56 @@ h2{font:1.5rem Georgia,serif;color:#ffe0a0;margin:0 0 14px}.grid{display:grid;gr
 .table-note{margin:14px 0 0;color:var(--muted);font-size:.82rem;line-height:1.45}
 @media(max-width:620px){.game-layout{grid-template-columns:104px minmax(0,1fr);gap:9px}.player-rail{padding:10px 6px}.mini-character,.mini-character-placeholder{width:62px;height:78px}.battle-area{padding:10px;min-height:420px}.battle-caption{margin-top:145px;font-size:1rem}.table-player{width:76px}.table-player img,.table-player .avatar-fallback{height:48px}.table-players{inset:8px;gap:5px}}
 
+
+/* Атмосферное оформление магической арены */
+body{background:radial-gradient(ellipse at 50% 12%,#593052 0,#24172f 34%,#100b18 76%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#f6d79a 0.7px,transparent .7px);background-size:27px 27px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.brand h1{color:#ffe8b5;text-shadow:0 2px 0 #5c2c50,0 0 22px #e2a45b77,0 8px 30px #000}
+.table-panel{position:relative;isolation:isolate;padding:clamp(14px,2.5vw,26px);border:1px solid #c69b5877;background:linear-gradient(145deg,#30203bfa,#130e1d 72%);box-shadow:0 22px 70px #000b,inset 0 0 0 1px #fff1}
+.table-panel:before{content:"";position:absolute;inset:7px;border:1px solid #d5ad6a44;border-radius:17px;pointer-events:none;z-index:-1}
+.table-heading{padding:5px 5px 14px;border-bottom:1px solid #c69b5838}
+.table-heading h2{font-size:clamp(1.5rem,3vw,2rem);text-shadow:0 0 18px #e9bd6944}
+.table-heading .eyebrow{color:#e9bd69}
+.table-heading button{box-shadow:0 4px 15px #0006}
+.game-layout{gap:clamp(10px,2vw,20px);min-height:540px}
+.player-rail{position:relative;overflow:hidden;background:linear-gradient(180deg,#39243e,#171221 70%);border:1px solid #b78a5a99;box-shadow:inset 0 0 22px #0008,0 10px 24px #0006}
+.player-rail:before{content:"✦";position:absolute;top:8px;right:11px;color:#e9bd6977;font-size:1.1rem}
+.rail-label{letter-spacing:.13em;text-transform:uppercase;font-size:.65rem;color:#d9c49c}
+.mini-character,.mini-character-placeholder{border:3px solid #e9bd69;box-shadow:0 0 0 3px #4c2b4d,0 0 22px #e9bd6966}
+.health-drop{transform:scale(1.08);margin:5px 0;filter:drop-shadow(0 0 9px #ef334e88)}
+.health-number{font-family:Georgia,serif;color:#fff4e7}
+.deck-button{position:relative;overflow:hidden;border:1px solid #e4bd70;background:linear-gradient(145deg,#603653,#24152f 75%);box-shadow:inset 0 0 18px #e9bd6922,0 6px 16px #0007}
+.deck-button:after{content:"";position:absolute;inset:5px;border:1px solid #e9bd6966;border-radius:8px;pointer-events:none}
+.deck-stack span{background:radial-gradient(circle,#785078,#38223f);border-color:#f0d18a}
+.battle-area{min-height:540px;border:2px solid #bd945c;background:radial-gradient(ellipse at 50% 48%,#775238 0,#493044 42%,#1b1427 82%);box-shadow:inset 0 0 55px #090611,0 12px 30px #0008}
+.battle-area:before{inset:14px;border:1px solid #f1d49a66;box-shadow:inset 0 0 30px #e9bd691c}
+.battle-area:after{content:"";position:absolute;inset:25px;border:1px dashed #e9bd6933;border-radius:50%;pointer-events:none}
+.arena-sigil{position:absolute;left:50%;top:46%;width:min(48%,270px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #f0d18a55;border-radius:50%;display:grid;place-items:center;opacity:.72;box-shadow:0 0 45px #e9bd6922,inset 0 0 40px #e9bd6918}
+.arena-sigil:before,.arena-sigil:after{content:"";position:absolute;inset:12%;border:1px solid #f0d18a55;transform:rotate(45deg)}
+.arena-sigil:after{transform:rotate(0);inset:23%;border-radius:50%}
+.arena-sigil span{font-size:clamp(3rem,9vw,6rem);color:#f5d99a;text-shadow:0 0 25px #f4c66a;z-index:1}
+.battle-caption{margin-top:clamp(150px,22vw,205px);font-size:clamp(1.1rem,2.4vw,1.55rem);text-shadow:0 2px 12px #000}
+.battle-subtitle{max-width:330px;margin:8px auto;color:#e3cda9}
+.table-player{background:linear-gradient(145deg,#30213cF2,#120e1cf5);border:1px solid #d5ad6a99;box-shadow:0 6px 18px #0009,inset 0 0 14px #e9bd6914;backdrop-filter:blur(5px)}
+.table-player img{border:1px solid #e9bd69;box-shadow:0 0 12px #e9bd6944}
+.table-player strong{color:#fff0d0}
+.table-player small{color:#f0c979}
+.card-display-row{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);display:flex;justify-content:center;align-items:flex-end;gap:clamp(5px,1.4vw,13px);width:90%;pointer-events:none}
+.table-card-back{width:clamp(48px,8vw,76px);aspect-ratio:2/3;border:2px solid #e5c27c;border-radius:8px;background:repeating-linear-gradient(45deg,#39213e 0 5px,#583653 5px 10px);box-shadow:0 7px 16px #0009,inset 0 0 0 4px #25162e,inset 0 0 0 5px #d5ad6a88;display:grid;place-items:center;color:#f5d99a;font-size:clamp(1.2rem,3vw,2rem)}
+.table-card-back:nth-child(1){transform:rotate(-12deg) translateY(8px)}
+.table-card-back:nth-child(2){transform:rotate(-4deg)}
+.table-card-back:nth-child(3){transform:rotate(4deg)}
+.table-card-back:nth-child(4){transform:rotate(12deg) translateY(8px)}
+.arena-footer-mark{position:absolute;bottom:7px;left:0;right:0;text-align:center;color:#f0d49b99;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;z-index:3}
+.table-note{padding:11px 14px;border-left:2px solid #c69b58;background:#100d1c88;border-radius:0 8px 8px 0;color:#cbbbd0}
+@media(max-width:620px){
+ .game-layout{min-height:500px}.battle-area{min-height:500px}
+ .arena-sigil{width:55%;top:48%}
+ .battle-caption{margin-top:155px}
+ .card-display-row{bottom:24px}
+ .table-card-back{width:clamp(40px,12vw,62px)}
+}
+
 </style>
 </head>
 <body>
@@ -112,6 +162,9 @@ h2{font:1.5rem Georgia,serif;color:#ffe0a0;margin:0 0 14px}.grid{display:grid;gr
    <div class="table-players" id="tablePlayers"></div>
    <div class="battle-caption">Поле битвы</div>
    <div class="battle-subtitle">Здесь появятся карты, заклинания и эффекты</div>
+   <div class="arena-sigil" aria-hidden="true"><span>✧</span></div>
+   <div class="card-display-row" aria-hidden="true"><div class="table-card-back">✦</div><div class="table-card-back">✧</div><div class="table-card-back">✦</div><div class="table-card-back">✧</div></div>
+   <div class="arena-footer-mark">Magic Arena · Хоромы страсти</div>
   </div>
  </div>
  <p class="table-note">Это первый визуальный макет стола. Число здоровья пока демонстрационное, колода и карты пока не разыгрываются.</p>
